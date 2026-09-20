@@ -46,9 +46,9 @@ type FormState = {
 const EMPTY: FormState = {
   name: "",
   phone: "",
-  city: CITIES[0],
+  city: CITIES[0] ?? "الرياض",
   service: "",
-  time: TIMES[0],
+  time: TIMES[0] ?? "أقرب وقت ممكن",
   notes: "",
 };
 
