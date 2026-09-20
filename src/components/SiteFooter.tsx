@@ -17,7 +17,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="px-5 pt-12 pb-28">
+    <footer className="px-5 pt-12 pb-24">
       <div className="mx-auto max-w-[560px]">
         <div className="flex items-center gap-2.5">
           <span className="clay grid size-10 place-items-center rounded-2xl bg-primary font-display text-lg font-extrabold text-primary-foreground">
