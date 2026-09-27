@@ -1,4 +1,4 @@
-import { Bug, Droplets, MessageCircle, PaintBucket, ShieldCheck, ShowerHead } from "lucide-react";
+import { Bug, Droplets, MessageCircle, PaintBucket, ShieldCheck, ShowerHead, Waves } from "lucide-react";
 import leaksImage from "@/assets/service-leaks.jpg";
 import roofImage from "@/assets/service-roof.jpg";
 import tankImage from "@/assets/service-tank.jpg";
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { SERVICES, whatsappHref } from "@/lib/site";
 
 const images = { leaks: leaksImage, roof: roofImage, tank: tankImage, cleaning: cleaningImage, pest: pestImage, drain: drainImage };
-const icons = { leaks: Droplets, roof: PaintBucket, tank: ShieldCheck, cleaning: ShowerHead, pest: Bug, drain: Droplets };
+const icons = { leaks: Droplets, roof: PaintBucket, tank: ShieldCheck, cleaning: ShowerHead, pest: Bug, drain: Waves };
 
 export function Services() {
   return (
