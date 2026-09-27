@@ -43,7 +43,7 @@ export function QuoteForm() {
           <Field label="رقم الجوال" error={errors.phone}><input value={form.phone} onChange={(e) => set("phone", e.target.value)} className={inputClass} placeholder="05xxxxxxxx" dir="ltr" inputMode="tel" /></Field>
           <Field label="الخدمة المطلوبة" error={errors.service}><select value={form.service} onChange={(e) => set("service", e.target.value as ServiceId)} className={inputClass}><option value="">اختر الخدمة</option>{SERVICES.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></Field>
           <Field label="الحي" error={errors.district}><input value={form.district} onChange={(e) => set("district", e.target.value)} className={inputClass} placeholder="مثال: النرجس" /></Field>
-          <div className="md:col-span-2"><Field label="وصف مختصر للمشكلة"><textarea value={form.problem} onChange={(e) => set("problem", e.target.value)} className={`${inputClass} h-28 resize-none py-3`} placeholder="اكتب تفاصيل تساعدنا على خدمتك بشكل أفضل" /></Field></div>
+          <div className="md:col-span-2"><Field label="وصف مختصر للمشكلة" error={undefined}><textarea value={form.problem} onChange={(e) => set("problem", e.target.value)} className={`${inputClass} h-28 resize-none py-3`} placeholder="اكتب تفاصيل تساعدنا على خدمتك بشكل أفضل" /></Field></div>
           <Button type="submit" className="h-14 bg-whatsapp text-base font-extrabold text-whatsapp-foreground hover:bg-whatsapp/90 md:col-span-2"><MessageCircle className="size-5" /> إرسال الطلب عبر واتساب</Button>
         </form>
       </div>
