@@ -51,6 +51,6 @@ export function QuoteForm() {
   );
 }
 
-function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+function Field({ label, error, children }: { label: string; error: string | undefined; children: React.ReactNode }) {
   return <label className="block text-sm font-bold">{label}{children}{error && <span className="mt-1 block text-xs text-destructive">{error}</span>}</label>;
 }
