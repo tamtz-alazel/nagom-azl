@@ -1,321 +1,56 @@
 import { useState } from "react";
-import { z } from "zod";
-import {
-  BRAND,
-  CITIES,
-  CONTACT,
-  SERVICES,
-  TIMES,
-  telHref,
-  whatsappHref,
-  type Service,
-} from "@/lib/site";
+import { MessageCircle, Phone } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { BRAND, SERVICES, telHref, whatsappHref, type ServiceId } from "@/lib/site";
 
-const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
-
-function toLatinDigits(value: string) {
-  return value
-    .replace(/[٠-٩]/g, (d) => String(ARABIC_DIGITS.indexOf(d)))
-    .replace(/[۰-۹]/g, (d) => String(PERSIAN_DIGITS.indexOf(d)));
-}
-
-const schema = z.object({
-  name: z.string().trim().min(3, "اكتب اسمك الكامل"),
-  phone: z
-    .string()
-    .transform((v) => toLatinDigits(v).replace(/[\s()-]/g, ""))
-    .refine((v) => /^05\d{8}$/.test(v), "رقم جوال سعودي غير صحيح، مثال 0512345678"),
-  city: z.string().min(2, "اختر المدينة"),
-  service: z.enum(["leaks", "tank", "insulation"], {
-    message: "اختر الخدمة المطلوبة",
-  }),
-  time: z.string().min(1, "اختر الوقت المفضل للمعاينة"),
-  notes: z.string().trim().max(300).optional(),
-});
-
-type FormState = {
-  name: string;
-  phone: string;
-  city: string;
-  service: Service["id"] | "";
-  time: string;
-  notes: string;
-};
-
-const EMPTY: FormState = {
-  name: "",
-  phone: "",
-  city: CITIES[0] ?? "الرياض",
-  service: "",
-  time: TIMES[0] ?? "أقرب وقت ممكن",
-  notes: "",
-};
-
-const inputClass =
-  "mt-1.5 w-full rounded-[22px] bg-background px-4 py-3 text-[14px] text-foreground outline-none ring-1 ring-input focus:ring-2 focus:ring-primary";
+type FormState = { name: string; phone: string; service: ServiceId | ""; district: string; problem: string };
+const EMPTY: FormState = { name: "", phone: "", service: "", district: "", problem: "" };
+const inputClass = "mt-2 h-12 w-full border border-input bg-background px-4 text-sm text-foreground outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20";
 
 export function QuoteForm() {
   const [form, setForm] = useState<FormState>(EMPTY);
-  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>(
-    {},
-  );
-  const [ticket, setTicket] = useState<string | null>(null);
-  const [lastMessage, setLastMessage] = useState<string | null>(null);
+  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
+  const set = <K extends keyof FormState>(key: K, value: FormState[K]) => { setForm((old) => ({ ...old, [key]: value })); setErrors((old) => ({ ...old, [key]: undefined })); };
 
-  const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
-    setForm((current) => ({ ...current, [key]: value }));
-    setErrors((current) => ({ ...current, [key]: undefined }));
-  };
-
-  const handleSubmit = (event: React.FormEvent) => {
+  const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    const parsed = schema.safeParse(form);
-
-    if (!parsed.success) {
-      const next: Partial<Record<keyof FormState, string>> = {};
-      for (const issue of parsed.error.issues) {
-        const key = issue.path[0] as keyof FormState;
-        if (!next[key]) next[key] = issue.message;
-      }
-      setErrors(next);
-      return;
-    }
-
-    const data = parsed.data;
-    const service = SERVICES.find((s) => s.id === data.service);
-    const message = [
-      `طلب خدمة — ${BRAND.name}`,
-      `الاسم: ${data.name}`,
-      `الجوال: ${data.phone}`,
-      `المدينة: ${data.city}`,
-      `الخدمة: ${service?.title ?? data.service}`,
-      `الوقت المفضل: ${data.time}`,
-      data.notes ? `ملاحظات: ${data.notes}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    setLastMessage(message);
-    setTicket(`#${Math.floor(1000 + Math.random() * 9000)}`);
+    const next: typeof errors = {};
+    if (form.name.trim().length < 2) next.name = "فضلاً اكتب الاسم";
+    if (!/^05\d{8}$/.test(form.phone.replace(/\s/g, ""))) next.phone = "أدخل رقم جوال سعودي صحيح";
+    if (!form.service) next.service = "اختر الخدمة المطلوبة";
+    if (!form.district.trim()) next.district = "فضلاً اكتب الحي";
+    if (Object.keys(next).length) { setErrors(next); return; }
+    const service = SERVICES.find((item) => item.id === form.service)?.title;
+    const message = [`طلب خدمة جديد — ${BRAND.name}`, `الاسم: ${form.name}`, `الجوال: ${form.phone}`, `الخدمة: ${service}`, `الحي: ${form.district}`, form.problem ? `وصف المشكلة: ${form.problem}` : null].filter(Boolean).join("\n");
     window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
   };
 
-  if (ticket && lastMessage) {
-    return (
-      <section id="quote" className="scroll-mt-6 px-5 pt-10">
-        <div className="mx-auto max-w-[560px]">
-          <div className="clay bg-card/80 p-5">
-            <span className="clay-sm inline-flex size-12 items-center justify-center rounded-2xl bg-primary text-xl text-primary-foreground">
-              ✓
-            </span>
-            <h2 className="mt-4 font-display text-xl font-extrabold text-foreground">
-              تذكرة الطلب جاهزة {ticket}
-            </h2>
-            <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-              فتحنا لك واتساب برسالة جاهزة فيها تفاصيل طلبك. أرسلها وسيصلك رد
-              خلال ساعة عمل. لو ما انفتح واتساب، استخدم الأزرار تحت.
-            </p>
-
-            <div className="mt-4 rounded-[22px] bg-secondary/70 p-4 text-[13px] leading-relaxed text-foreground">
-              {lastMessage.split("\n").map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <a
-                href={whatsappHref(lastMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="clay-sm clay-press bg-whatsapp py-4 text-center font-display text-sm font-extrabold text-foreground"
-              >
-                إعادة فتح واتساب
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setTicket(null);
-                  setLastMessage(null);
-                  setForm(EMPTY);
-                }}
-                className="clay-sm clay-press bg-secondary py-4 text-center font-display text-sm font-extrabold text-secondary-foreground"
-              >
-                طلب جديد
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section id="quote" className="scroll-mt-6 px-5 pt-10">
-      <div className="mx-auto max-w-[560px]">
-        <div className="clay overflow-hidden bg-card/80">
-          <div className="flex items-center justify-between bg-primary px-5 py-4 text-primary-foreground">
-            <div>
-              <p className="text-[10px] tracking-widest text-primary-foreground/70">
-                {BRAND.name} · تذاكر الصيانة
-              </p>
-              <p className="mt-1 font-display text-lg leading-none font-extrabold">
-                طلب عرض سعر
-              </p>
-            </div>
-            <span className="font-display text-xl font-extrabold text-primary-foreground/40">
-              #
-            </span>
+    <section id="contact" className="scroll-mt-20 bg-primary py-20 text-primary-foreground lg:py-28">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+        <div>
+          <span className="text-sm font-extrabold text-accent">اتصل بنا</span>
+          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">اطلب خدمتك الآن</h2>
+          <p className="mt-5 max-w-xl leading-8 text-primary-foreground/75">شاركنا بياناتك وسيتم فتح واتساب برسالة جاهزة. يمكنك مراجعتها وإرسالها مباشرة إلى فريق نجوم المملكة.</p>
+          <div className="mt-8 space-y-4 border-t border-primary-foreground/15 pt-7">
+            <p className="font-bold">{BRAND.name}</p>
+            <a href={telHref} dir="ltr" className="flex w-fit items-center gap-3 text-xl font-extrabold"><Phone className="size-5 text-accent" /> {BRAND.phoneDisplay}</a>
+            <p>{BRAND.city}، {BRAND.country}</p>
           </div>
-
-          <form onSubmit={handleSubmit} noValidate className="space-y-4 p-5">
-            <label className="block">
-              <span className="text-[11px] font-bold text-muted-foreground">
-                الاسم الكامل
-              </span>
-              <input
-                type="text"
-                value={form.name}
-                onChange={(e) => set("name", e.target.value)}
-                placeholder="مثال: عبدالله المطيري"
-                className={inputClass}
-              />
-              {errors.name && (
-                <span className="mt-1 block text-[11px] font-bold text-destructive">
-                  {errors.name}
-                </span>
-              )}
-            </label>
-
-            <label className="block">
-              <span className="text-[11px] font-bold text-muted-foreground">
-                رقم الجوال
-              </span>
-              <input
-                type="tel"
-                inputMode="tel"
-                dir="ltr"
-                value={form.phone}
-                onChange={(e) => set("phone", e.target.value)}
-                placeholder="05XXXXXXXX"
-                className={`${inputClass} text-right`}
-              />
-              {errors.phone && (
-                <span className="mt-1 block text-[11px] font-bold text-destructive">
-                  {errors.phone}
-                </span>
-              )}
-            </label>
-
-            <label className="block">
-              <span className="text-[11px] font-bold text-muted-foreground">
-                المدينة
-              </span>
-              <select
-                value={form.city}
-                onChange={(e) => set("city", e.target.value)}
-                className={inputClass}
-              >
-                {CITIES.map((city) => (
-                  <option key={city} value={city}>
-                    {city}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <div>
-              <span className="text-[11px] font-bold text-muted-foreground">
-                الخدمة المطلوبة
-              </span>
-              <div className="mt-1.5 grid gap-2">
-                {SERVICES.map((service) => {
-                  const on = form.service === service.id;
-                  return (
-                    <label
-                      key={service.id}
-                      className={`clay-xs clay-press flex cursor-pointer items-center gap-3 p-3 text-[13px] font-bold transition-colors ${
-                        on
-                          ? "bg-primary/12 text-foreground ring-1 ring-primary"
-                          : "bg-background text-muted-foreground ring-1 ring-input"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="service"
-                        value={service.id}
-                        checked={on}
-                        onChange={() => set("service", service.id)}
-                        className="sr-only"
-                      />
-                      <span
-                        aria-hidden
-                        className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-extrabold ${
-                          on
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-secondary text-transparent"
-                        }`}
-                      >
-                        ✓
-                      </span>
-                      {service.title}
-                    </label>
-                  );
-                })}
-              </div>
-              {errors.service && (
-                <span className="mt-1 block text-[11px] font-bold text-destructive">
-                  {errors.service}
-                </span>
-              )}
-            </div>
-
-            <label className="block">
-              <span className="text-[11px] font-bold text-muted-foreground">
-                الوقت المفضل للمعاينة
-              </span>
-              <select
-                value={form.time}
-                onChange={(e) => set("time", e.target.value)}
-                className={inputClass}
-              >
-                {TIMES.map((time) => (
-                  <option key={time} value={time}>
-                    {time}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="block">
-              <span className="text-[11px] font-bold text-muted-foreground">
-                ملاحظات (اختياري)
-              </span>
-              <textarea
-                value={form.notes}
-                onChange={(e) => set("notes", e.target.value)}
-                rows={3}
-                placeholder="مثال: الرطوبة في سقف الدور الثاني، والفاتورة زادت هذا الشهر."
-                className={`${inputClass} resize-none`}
-              />
-            </label>
-
-            <button
-              type="submit"
-              className="clay-sm clay-press w-full bg-primary py-4 font-display text-base font-extrabold text-primary-foreground"
-            >
-              أرسل الطلب
-            </button>
-
-            <p className="text-center text-[11px] text-muted-foreground">
-              نرد على الجوال وواتساب خلال ساعة عمل ·{" "}
-              <a href={telHref} className="font-bold text-brand-deep">
-                {CONTACT.phoneDisplay}
-              </a>
-            </p>
-          </form>
         </div>
+        <form onSubmit={submit} noValidate className="grid gap-5 bg-card p-6 text-card-foreground shadow-2xl sm:p-8 md:grid-cols-2">
+          <Field label="الاسم" error={errors.name}><input value={form.name} onChange={(e) => set("name", e.target.value)} className={inputClass} placeholder="الاسم الكريم" /></Field>
+          <Field label="رقم الجوال" error={errors.phone}><input value={form.phone} onChange={(e) => set("phone", e.target.value)} className={inputClass} placeholder="05xxxxxxxx" dir="ltr" inputMode="tel" /></Field>
+          <Field label="الخدمة المطلوبة" error={errors.service}><select value={form.service} onChange={(e) => set("service", e.target.value as ServiceId)} className={inputClass}><option value="">اختر الخدمة</option>{SERVICES.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></Field>
+          <Field label="الحي" error={errors.district}><input value={form.district} onChange={(e) => set("district", e.target.value)} className={inputClass} placeholder="مثال: النرجس" /></Field>
+          <div className="md:col-span-2"><Field label="وصف مختصر للمشكلة" error={undefined}><textarea value={form.problem} onChange={(e) => set("problem", e.target.value)} className={`${inputClass} h-28 resize-none py-3`} placeholder="اكتب تفاصيل تساعدنا على خدمتك بشكل أفضل" /></Field></div>
+          <Button type="submit" className="h-14 bg-whatsapp text-base font-extrabold text-whatsapp-foreground hover:bg-whatsapp/90 md:col-span-2"><MessageCircle className="size-5" /> إرسال الطلب عبر واتساب</Button>
+        </form>
       </div>
     </section>
   );
+}
+
+function Field({ label, error, children }: { label: string; error: string | undefined; children: React.ReactNode }) {
+  return <label className="block text-sm font-bold">{label}{children}{error && <span className="mt-1 block text-xs text-destructive">{error}</span>}</label>;
 }

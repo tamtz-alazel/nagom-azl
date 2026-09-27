@@ -80,11 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${BRAND.name} — صيانة المياه في الرياض` },
+      { title: `${BRAND.name} — خدمات الصيانة والعزل والنظافة بالرياض` },
       {
         name: "description",
         content:
-          "كشف تسربات، تنظيف وعزل خزانات المياه، وعزل الأسطح والمسابح بفريق مرخّص وضمان مكتوب.",
+          "خدمات كشف التسربات والعزل وتنظيف الخزانات ومكافحة الحشرات وتسليك المجاري في الرياض.",
       },
       { name: "author", content: BRAND.name },
       { name: "robots", content: "index, follow" },
@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Changa:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },

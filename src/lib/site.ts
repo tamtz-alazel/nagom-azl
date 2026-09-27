@@ -1,144 +1,76 @@
-/**
- * كل بيانات الصفحة في مكان واحد.
- * الأرقام والبريد هنا تجريبية — استبدلها ببياناتك الحقيقية.
- */
-
 export const BRAND = {
-  name: "مياهنا",
-  initial: "م",
-  tagline: "كشف · عزل · تنظيف",
+  name: "نجوم المملكة",
   city: "الرياض",
-  hours: "متاح 24/7",
+  country: "المملكة العربية السعودية",
+  phoneDisplay: "0532336991",
+  phoneE164: "+966532336991",
+  whatsapp: "966532336991",
 };
 
-export const CONTACT = {
-  /** بصيغة دولية بلا رموز، تُستخدم في رابط الاتصال */
-  phoneE164: "+966500000000",
-  /** للعرض فقط */
-  phoneDisplay: "050 000 0000",
-  /** رقم الواتساب بصيغة دولية بلا + */
-  whatsapp: "966500000000",
-  email: "care@myahna.sa",
-  address: "حي النرجس، الرياض",
-};
-
-export const STATS = [
-  { value: "+500", label: "خزان معزول" },
-  { value: "10", label: "سنوات خبرة" },
-  { value: "4.9", label: "تقييم العملاء" },
+export const NAV_LINKS = [
+  { label: "الرئيسية", href: "#home" },
+  { label: "خدماتنا", href: "#services" },
+  { label: "من نحن", href: "#about" },
+  { label: "مميزاتنا", href: "#advantages" },
+  { label: "اتصل بنا", href: "#contact" },
 ];
 
+export type ServiceId =
+  | "leaks"
+  | "roof"
+  | "tank-insulation"
+  | "tank-cleaning"
+  | "pest"
+  | "drain";
+
 export type Service = {
-  id: "leaks" | "tank" | "insulation";
-  index: string;
-  tone: "brand" | "accent" | "coral";
+  id: ServiceId;
   title: string;
-  summary: string;
-  badge: string;
-  includes: string[];
-  forWhom: string;
-  from: string;
+  description: string;
+  image: "leaks" | "roof" | "tank" | "cleaning" | "pest" | "drain";
 };
 
 export const SERVICES: Service[] = [
   {
     id: "leaks",
-    index: "١",
-    tone: "brand",
-    title: "كشف تسربات",
-    summary: "كشف دقيق بالكاميرا الحرارية وأجهزة الضغط — دون تكسير عشوائي.",
-    badge: "الأكثر طلبًا",
-    includes: [
-      "مسح حراري للجدران والأرضيات والأسقف",
-      "اختبار ضغط الشبكة لاكتشاف مقدار الفقد",
-      "تتبّع خطوط التغذية الساخنة والباردة",
-      "تحديد الموقع بدقة ثم الإصلاح في نفس الزيارة",
-      "تقرير مصوّر قبل وبعد + ضمان مكتوب",
-    ],
-    forWhom: "من يلاحظ فاتورة مياه أعلى من المعتاد أو بقع رطوبة بلا سبب.",
-    from: "كشف مبدئي مجاني",
+    title: "كشف تسربات المياه إلكترونيًا",
+    description: "اكتشاف دقيق للتسربات بأجهزة حديثة دون تكسير غير ضروري.",
+    image: "leaks",
   },
   {
-    id: "tank",
-    index: "٢",
-    tone: "accent",
-    title: "تنظيف وعزل الخزان",
-    summary: "تنظيف عميق وتعقيم، ثم طبقة عزل كاملة تمنع التسرب ونمو الطحالب.",
-    badge: "صحة عائلتك",
-    includes: [
-      "تفريغ الخزان وإزالة الرواسب والطحالب",
-      "غسيل وضغط بمواد آمنة لمياه الشرب",
-      "فحص العوامة والصمامات والطفّاحة",
-      "طبقة عزل إيبوكسي أو بولي يوريثان",
-      "شهادة تنظيف وتقرير مصوّر",
-    ],
-    forWhom: "الخزانات العلوية والأرضية التي لم تُنظّف منذ أكثر من ستة أشهر.",
-    from: "زيارة خلال 24 ساعة",
+    id: "roof",
+    title: "عزل الأسطح",
+    description: "حلول العزل المائي والحراري لحماية المباني من الرطوبة والحرارة.",
+    image: "roof",
   },
   {
-    id: "insulation",
-    index: "٣",
-    tone: "coral",
-    title: "عزل الأسطح والمسابح",
-    summary: "عزل مائي وحراري يوقف الرطوبة ويحمي البناء ويخفض فاتورة التبريد.",
-    badge: "حماية طويلة",
-    includes: [
-      "معالجة الشقوق والفواصل ومنازل المواسير",
-      "عزل مائي بيتوميني أو بولي يوريثان",
-      "عزل حراري للأسطح يقلّل حرارة الدور الأخير",
-      "عزل المسابح ومعالجة نقاط الفقد والتسرب",
-      "اختبار رشّ بالماء قبل تسليم العمل",
-    ],
-    forWhom: "أسطح تشقّقت أو مسابح تفقد المياه ورطوبة تنذر بإصلاح أكبر.",
-    from: "ضمان يصل إلى 5 سنوات",
+    id: "tank-insulation",
+    title: "عزل الخزانات",
+    description: "حماية الخزانات من التسربات والمحافظة على سلامتها وجودة المياه.",
+    image: "tank",
+  },
+  {
+    id: "tank-cleaning",
+    title: "تنظيف وتعقيم الخزانات",
+    description: "تنظيف شامل وإزالة الرواسب وتعقيم الخزانات بعناية.",
+    image: "cleaning",
+  },
+  {
+    id: "pest",
+    title: "مكافحة الحشرات",
+    description: "رش ومكافحة الحشرات بطرق مناسبة للمنازل والمنشآت.",
+    image: "pest",
+  },
+  {
+    id: "drain",
+    title: "تسليك المجاري",
+    description: "معالجة الانسدادات وتنظيف خطوط الصرف بمعدات متخصصة.",
+    image: "drain",
   },
 ];
 
-export const STEPS = [
-  {
-    n: "٠١",
-    title: "معاينة ميدانية",
-    text: "يصل الفني ويقيس الوضع الفعلي ويصوّره قبل أي قرار أو تكلفة.",
-  },
-  {
-    n: "٠٢",
-    title: "عرض سعر مكتوب",
-    text: "تكلفة ثابتة وجدول مواعيد واضح، بلا بنود تظهر في آخر لحظة.",
-  },
-  {
-    n: "٠٣",
-    title: "تنفيذ نظيف",
-    text: "أرضيات مغطّاة وأدوات معقّمة، وننظف الموقع قبل أن نغادر.",
-  },
-  {
-    n: "٠٤",
-    title: "ضمان مكتوب",
-    text: "وثيقة ضمان تغطي الشغل والمادة، مع متابعة بعد التسليم.",
-  },
-];
-
-export const SIGNS = [
-  { id: "bill", text: "ارتفاع مفاجئ في فاتورة المياه" },
-  { id: "stain", text: "بقع رطوبة أو بهتان في الجدران والأسقف" },
-  { id: "pressure", text: "انخفاض ضغط الماء أثناء الاستخدام" },
-  { id: "sound", text: "صوت تسرّب خلف الجدار أو تحت الأرض" },
-  { id: "smell", text: "رائحة عفن أو رطوبة دائمة في المنزل" },
-];
-
-export const CITIES = [
-  "الرياض",
-  "جدة",
-  "مكة المكرمة",
-  "الدمام",
-  "الخبر",
-  "بريدة",
-  "مدينة أخرى",
-];
-
-export const TIMES = ["صباحًا", "عصرًا", "مساءً", "أقرب وقت ممكن"];
-
-export const telHref = `tel:${CONTACT.phoneE164}`;
+export const telHref = `tel:${BRAND.phoneE164}`;
 
 export function whatsappHref(message: string) {
-  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(message)}`;
 }
