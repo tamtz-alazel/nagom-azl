@@ -2,37 +2,13 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
-/*
- * Design system — "Clay Utility".
- *
- * A soft, tactile clay surface language for a Saudi water-maintenance brand:
- * one deep teal work colour, an amber signal colour, coral for alerts, and a
- * bone/cream paper neutral. Every surface is a clay slab: rounded, inset-lit
- * from above, and dropping a soft weighted shadow.
- *
- * All colors MUST use oklch format.
- */
-
 @theme inline {
-  --radius-sm: calc(var(--radius) - 8px);
-  --radius-md: calc(var(--radius) - 4px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-
-  --font-display: "Changa", ui-sans-serif, sans-serif;
+  --font-display: "Cairo", ui-sans-serif, sans-serif;
   --font-body: "Tajawal", ui-sans-serif, sans-serif;
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -40,224 +16,57 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-
-  --color-brand: var(--primary);
-  --color-brand-deep: var(--brand-deep);
-  --color-coral: var(--coral);
-  --color-foam: var(--foam);
-  --color-sand: var(--secondary);
-  --color-whatsapp: var(--whatsapp);
-
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
 }
 
 :root {
-  --radius: 1.5rem;
-
-  --background: oklch(0.9770 0.0114 84.58);
-  --foreground: oklch(0.2956 0.0206 159.25);
-  --card: oklch(0.9995 0.0020 90);
-  --card-foreground: oklch(0.2956 0.0206 159.25);
-  --popover: oklch(0.9770 0.0114 84.58);
-  --popover-foreground: oklch(0.2956 0.0206 159.25);
-
-  --primary: oklch(0.6341 0.1002 182.09);
-  --primary-foreground: oklch(0.9770 0.0114 84.58);
-  --brand-deep: oklch(0.4980 0.0782 184.47);
-  --coral: oklch(0.7115 0.1510 37.16);
-  --foam: oklch(0.9443 0.0148 175.71);
-  --whatsapp: oklch(0.7610 0.2015 149.74);
-
-  --secondary: oklch(0.9250 0.0263 82.38);
-  --secondary-foreground: oklch(0.2956 0.0206 159.25);
-  --muted: oklch(0.9250 0.0263 82.38);
-  --muted-foreground: oklch(0.2956 0.0206 159.25 / 62%);
-  --accent: oklch(0.7894 0.1478 72.06);
-  --accent-foreground: oklch(0.2956 0.0206 159.25);
-
-  --destructive: oklch(0.7115 0.1510 37.16);
-  --destructive-foreground: oklch(0.9770 0.0114 84.58);
-
-  --border: oklch(0.2956 0.0206 159.25 / 10%);
-  --input: oklch(0.2956 0.0206 159.25 / 14%);
-  --ring: oklch(0.6341 0.1002 182.09);
-
-  --clay-lift: oklch(0.2956 0.0206 159.25 / 22%);
-  --clay-inset-light: oklch(0.9995 0.0020 90 / 75%);
-  --clay-inset-shade: oklch(0.2956 0.0206 159.25 / 12%);
-
-  --gradient-slab: linear-gradient(
-    180deg,
-    oklch(0.6741 0.1002 182.09) 0%,
-    oklch(0.5841 0.1002 182.09) 100%
-  );
-
-  --shadow-clay:
-    inset 0 2px 0 var(--clay-inset-light),
-    inset 0 -12px 20px var(--clay-inset-shade),
-    0 18px 30px -10px var(--clay-lift);
-  --shadow-clay-sm:
-    inset 0 2px 0 var(--clay-inset-light),
-    inset 0 -8px 14px var(--clay-inset-shade),
-    0 12px 20px -8px var(--clay-lift);
-  --shadow-clay-xs:
-    inset 0 1px 0 var(--clay-inset-light),
-    inset 0 -4px 8px var(--clay-inset-shade),
-    0 6px 12px -6px var(--clay-lift);
-
-  --sidebar: oklch(0.9770 0.0114 84.58);
-  --sidebar-foreground: oklch(0.2956 0.0206 159.25);
-  --sidebar-primary: oklch(0.6341 0.1002 182.09);
-  --sidebar-primary-foreground: oklch(0.9770 0.0114 84.58);
-  --sidebar-accent: oklch(0.9250 0.0263 82.38);
-  --sidebar-accent-foreground: oklch(0.2956 0.0206 159.25);
-  --sidebar-border: oklch(0.2956 0.0206 159.25 / 10%);
-  --sidebar-ring: oklch(0.6341 0.1002 182.09);
-}
-
-.dark {
-  --background: oklch(0.2350 0.0206 159.25);
-  --foreground: oklch(0.9770 0.0114 84.58);
-  --card: oklch(0.2900 0.0206 159.25);
-  --card-foreground: oklch(0.9770 0.0114 84.58);
-  --popover: oklch(0.2900 0.0206 159.25);
-  --popover-foreground: oklch(0.9770 0.0114 84.58);
-
-  --primary: oklch(0.6841 0.1002 182.09);
-  --primary-foreground: oklch(0.2350 0.0206 159.25);
-  --brand-deep: oklch(0.6041 0.0902 182.09);
-  --coral: oklch(0.7415 0.1510 37.16);
-  --foam: oklch(0.3200 0.0250 175.71);
-  --whatsapp: oklch(0.7810 0.2015 149.74);
-
-  --secondary: oklch(0.3300 0.0200 82.38);
-  --secondary-foreground: oklch(0.9770 0.0114 84.58);
-  --muted: oklch(0.3300 0.0200 82.38);
-  --muted-foreground: oklch(0.9770 0.0114 84.58 / 60%);
-  --accent: oklch(0.8094 0.1478 72.06);
-  --accent-foreground: oklch(0.2350 0.0206 159.25);
-
-  --destructive: oklch(0.7415 0.1510 37.16);
-  --destructive-foreground: oklch(0.2350 0.0206 159.25);
-
-  --border: oklch(0.9770 0.0114 84.58 / 12%);
-  --input: oklch(0.9770 0.0114 84.58 / 16%);
-  --ring: oklch(0.6841 0.1002 182.09);
-
-  --clay-lift: oklch(0 0 0 / 45%);
-  --clay-inset-light: oklch(0.9770 0.0114 84.58 / 18%);
-  --clay-inset-shade: oklch(0 0 0 / 28%);
-}
-
-@utility clay {
-  border-radius: 28px;
-  box-shadow: var(--shadow-clay);
-}
-
-@utility clay-sm {
-  border-radius: 22px;
-  box-shadow: var(--shadow-clay-sm);
-}
-
-@utility clay-xs {
-  border-radius: 16px;
-  box-shadow: var(--shadow-clay-xs);
-}
-
-/* A clay slab that physically gives way when pressed. */
-@utility clay-press {
-  transition:
-    transform 160ms cubic-bezier(0.32, 0.72, 0, 1),
-    filter 160ms ease;
-  &:active {
-    transform: translateY(3px) scale(0.99);
-    filter: brightness(0.97);
-  }
+  --background: oklch(0.995 0.002 240);
+  --foreground: oklch(0.22 0.045 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.045 255);
+  --primary: oklch(0.31 0.12 259);
+  --primary-foreground: oklch(0.99 0.002 240);
+  --secondary: oklch(0.965 0.012 245);
+  --secondary-foreground: oklch(0.25 0.07 257);
+  --muted: oklch(0.95 0.012 245);
+  --muted-foreground: oklch(0.49 0.035 253);
+  --accent: oklch(0.78 0.12 228);
+  --accent-strong: oklch(0.55 0.16 243);
+  --accent-foreground: oklch(0.21 0.055 256);
+  --whatsapp: oklch(0.70 0.18 148);
+  --whatsapp-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0.02 250);
+  --input: oklch(0.84 0.025 250);
+  --ring: oklch(0.55 0.16 243);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-body);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-
-  ::selection {
-    background-color: var(--accent);
-    color: var(--foreground);
-  }
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
+  ::selection { background: var(--accent); color: var(--accent-foreground); }
 }
 
-@keyframes clay-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+.hero-overlay { background: linear-gradient(90deg, color-mix(in oklab, var(--primary) 22%, transparent) 0%, color-mix(in oklab, var(--primary) 50%, transparent) 42%, color-mix(in oklab, var(--primary) 98%, transparent) 100%); }
+.service-card { border-radius: 6px; box-shadow: 0 16px 40px color-mix(in oklab, var(--primary) 9%, transparent); transition: transform 250ms ease, box-shadow 250ms ease; }
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 55px color-mix(in oklab, var(--primary) 15%, transparent); }
 
-@keyframes clay-level {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { animation: rise 700ms ease-out both; }
 
-@utility reveal {
-  animation: clay-rise 620ms cubic-bezier(0.32, 0.72, 0, 1) both;
-  animation-delay: var(--reveal-delay, 0ms);
+@media (max-width: 767px) {
+  body { padding-bottom: 64px; }
+  .hero-overlay { background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 16%, transparent) 0%, color-mix(in oklab, var(--primary) 98%, transparent) 78%); }
 }
-
-@utility level-fill {
-  transform-origin: right;
-  animation: clay-level 1.4s cubic-bezier(0.32, 0.72, 0, 1) 200ms both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .level-fill {
-    animation: none;
-  }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { animation: none; } .service-card, .service-card img { transition: none; } }

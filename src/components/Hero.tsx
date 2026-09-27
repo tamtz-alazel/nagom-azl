@@ -1,64 +1,37 @@
-import heroTank from "@/assets/hero-tank.jpg";
-import { BRAND } from "@/lib/site";
+import { ArrowLeft, CheckCircle2, MapPin, MessageCircle, Phone } from "lucide-react";
+import heroImage from "@/assets/nujoum-hero.jpg";
+import { Button } from "@/components/ui/button";
+import { BRAND, telHref, whatsappHref } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="relative px-5 pt-5 pb-4">
-      <div className="relative isolate mx-auto max-w-[560px]">
-        <div
-          aria-hidden
-          className="absolute -top-6 -left-8 size-28 rounded-full bg-foam/70 blur-md -z-10"
-        />
-        <div
-          aria-hidden
-          className="absolute top-10 -right-10 size-32 rounded-full bg-accent/25 blur-md -z-10"
-        />
-
-        <div className="flex items-center justify-between gap-3">
-          <div className="clay-sm flex items-center gap-2.5 bg-background px-3 py-2">
-            <span className="clay grid size-10 place-items-center rounded-2xl bg-primary font-display text-lg font-extrabold text-primary-foreground">
-              {BRAND.initial}
-            </span>
-            <span className="leading-tight">
-              <span className="block font-display text-sm font-extrabold text-foreground">
-                {BRAND.name}
-              </span>
-              <span className="block text-[10px] text-muted-foreground">
-                {BRAND.tagline}
-              </span>
-            </span>
+    <section id="home" className="relative isolate min-h-[720px] scroll-mt-20 overflow-hidden bg-primary pt-24 text-primary-foreground lg:min-h-[780px]">
+      <img src={heroImage} alt="فريق نجوم المملكة مع معدات الصيانة الحديثة في الرياض" width={1600} height={1104} loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[38%_center] lg:object-center" />
+      <div className="hero-overlay absolute inset-0" />
+      <div className="relative mx-auto flex min-h-[630px] max-w-7xl items-end px-5 pb-14 sm:px-8 lg:min-h-[690px] lg:items-center lg:pb-0">
+        <div className="max-w-3xl reveal">
+          <div className="mb-5 inline-flex items-center gap-2 border border-primary-foreground/25 bg-primary/70 px-4 py-2 text-sm font-bold backdrop-blur-md">
+            <MapPin className="size-4 text-accent" />
+            نخدم جميع أحياء مدينة الرياض
           </div>
-          <span className="clay-sm bg-primary/10 px-3 py-2 text-[11px] font-bold text-brand-deep">
-            {BRAND.hours}
-          </span>
-        </div>
-
-        <div className="clay mt-5 bg-card/70 p-5">
-          <span className="clay-sm inline-flex items-center gap-1.5 bg-accent px-3 py-1 text-[11px] font-bold text-accent-foreground">
-            <span className="grid size-4 place-items-center rounded-full bg-coral text-[9px] text-primary-foreground">
-              ★
-            </span>
-            خدمة سريعة في {BRAND.city}
-          </span>
-          <h1 className="mt-3 font-display text-[26px] leading-[1.25] font-extrabold text-foreground sm:text-[32px]">
-            نكشف التسربات خلال <span className="text-primary">ساعتين</span>
+          <h1 className="max-w-3xl text-4xl leading-[1.35] font-extrabold sm:text-5xl lg:text-6xl">
+            نجوم المملكة.. حلول متكاملة للنظافة والعزل والصيانة بالرياض
           </h1>
-          <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground sm:text-[15px]">
-            فريق مهني يكشف التسربات، ينظّف ويعزل خزانات المياه، ويحمي أسطحك
-            ومسابحك من الرطوبة والتصدّع.
+          <p className="mt-6 max-w-2xl text-base leading-8 text-primary-foreground/85 sm:text-lg">
+            نقدم خدمات كشف تسربات المياه والعزل وتنظيف الخزانات ومكافحة الحشرات وتسليك المجاري، بأحدث المعدات وعلى أيدي فنيين متخصصين.
           </p>
-        </div>
-
-        <div className="clay mt-4 overflow-hidden bg-foam">
-          <img
-            src={heroTank}
-            alt="خزان مياه نظيف مع عدسة مكبّرة توضح طريقة الكشف عن التسربات"
-            width={1024}
-            height={768}
-            loading="eager"
-            fetchPriority="high"
-            className="h-auto w-full"
-          />
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg" className="h-14 bg-background px-7 text-base font-extrabold text-primary hover:bg-background/90">
+              <a href={telHref}><Phone className="size-5" /> اتصل الآن</a>
+            </Button>
+            <Button asChild size="lg" className="h-14 bg-whatsapp px-7 text-base font-extrabold text-whatsapp-foreground hover:bg-whatsapp/90">
+              <a href={whatsappHref(`مرحبًا ${BRAND.name}، أريد طلب خدمة`)} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-5" /> اطلب الخدمة عبر واتساب</a>
+            </Button>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-primary-foreground/85">
+            {['فنيون متخصصون', 'أجهزة حديثة', 'استجابة سريعة'].map((item) => <span key={item} className="flex items-center gap-2"><CheckCircle2 className="size-5 text-accent" />{item}</span>)}
+          </div>
+          <a href="#services" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary-foreground/75 transition-colors hover:text-primary-foreground">استكشف خدماتنا <ArrowLeft className="size-4" /></a>
         </div>
       </div>
     </section>
