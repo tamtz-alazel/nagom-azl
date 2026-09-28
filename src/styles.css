@@ -28,24 +28,24 @@
 }
 
 :root {
-  --background: oklch(0.995 0.002 240);
-  --foreground: oklch(0.22 0.045 255);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.045 255);
-  --primary: oklch(0.31 0.12 259);
-  --primary-foreground: oklch(0.99 0.002 240);
-  --secondary: oklch(0.965 0.012 245);
-  --secondary-foreground: oklch(0.25 0.07 257);
-  --muted: oklch(0.95 0.012 245);
-  --muted-foreground: oklch(0.49 0.035 253);
-  --accent: oklch(0.78 0.12 228);
-  --accent-strong: oklch(0.55 0.16 243);
-  --accent-foreground: oklch(0.21 0.055 256);
-  --whatsapp: oklch(0.70 0.18 148);
+  --background: oklch(0.985 0.012 88);
+  --foreground: oklch(0.25 0.035 155);
+  --card: oklch(0.998 0.004 100);
+  --card-foreground: oklch(0.25 0.035 155);
+  --primary: oklch(0.40 0.09 155);
+  --primary-foreground: oklch(0.99 0.006 95);
+  --secondary: oklch(0.955 0.028 145);
+  --secondary-foreground: oklch(0.30 0.06 155);
+  --muted: oklch(0.94 0.025 95);
+  --muted-foreground: oklch(0.47 0.035 145);
+  --accent: oklch(0.80 0.14 78);
+  --accent-strong: oklch(0.57 0.13 70);
+  --accent-foreground: oklch(0.25 0.05 60);
+  --whatsapp: oklch(0.68 0.17 148);
   --whatsapp-foreground: oklch(0.99 0 0);
-  --border: oklch(0.88 0.02 250);
-  --input: oklch(0.84 0.025 250);
-  --ring: oklch(0.55 0.16 243);
+  --border: oklch(0.88 0.035 140);
+  --input: oklch(0.84 0.04 140);
+  --ring: oklch(0.57 0.11 155);
   --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
 }
@@ -59,8 +59,8 @@
 }
 
 .hero-overlay { background: linear-gradient(90deg, color-mix(in oklab, var(--primary) 22%, transparent) 0%, color-mix(in oklab, var(--primary) 50%, transparent) 42%, color-mix(in oklab, var(--primary) 98%, transparent) 100%); }
-.service-card { border-radius: 6px; box-shadow: 0 16px 40px color-mix(in oklab, var(--primary) 9%, transparent); transition: transform 250ms ease, box-shadow 250ms ease; }
-.service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 55px color-mix(in oklab, var(--primary) 15%, transparent); }
+.service-card { border-radius: 16px; box-shadow: 0 14px 36px color-mix(in oklab, var(--primary) 8%, transparent); transition: transform 250ms ease, box-shadow 250ms ease; }
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 22px 50px color-mix(in oklab, var(--primary) 14%, transparent); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 .reveal { animation: rise 700ms ease-out both; }
