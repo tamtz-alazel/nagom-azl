@@ -3,6 +3,7 @@ import { About } from "@/components/About";
 import { Hero } from "@/components/Hero";
 import { HowWeWork } from "@/components/HowWeWork";
 import { QuoteForm } from "@/components/QuoteForm";
+import { PrivacyNotice } from "@/components/PrivacyNotice";
 import { Services } from "@/components/Services";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -22,5 +23,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return <main className="min-h-screen overflow-x-hidden bg-background"><SiteHeader /><Hero /><Services /><About /><TrustStrip /><HowWeWork /><QuoteForm /><SiteFooter /><StickyBar /></main>;
+  return <main className="min-h-screen overflow-x-hidden bg-background"><SiteHeader /><Hero /><Services /><About /><TrustStrip /><HowWeWork /><QuoteForm /><PrivacyNotice /><SiteFooter /><StickyBar /></main>;
 }
