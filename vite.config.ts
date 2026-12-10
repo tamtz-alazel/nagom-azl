@@ -6,10 +6,22 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages is static hosting; keep Lovable's normal deployment unchanged.
+const githubPages = process.env["GITHUB_PAGES"] === "true";
+
 export default defineConfig({
+  vite: { base: githubPages ? "/nagom-azl/" : "/" },
+  ...(githubPages ? { nitro: false as const } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(githubPages
+      ? {
+          router: { basepath: "/nagom-azl" },
+          pages: [{ path: "/" }],
+          prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false },
+        }
+      : {}),
   },
 });
