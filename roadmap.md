@@ -8,6 +8,7 @@ The first hosted deployment requires the repository owner to select GitHub Actio
 
 # TikTok measurement
 
-- [ ] Install the supplied pixel at the root head with regional consent and Global Privacy Control gates.
-- [ ] Track every phone-link click as Contact and every WhatsApp action as ClickButton, including the validated quote form.
-- [ ] Add the privacy notice, verify permitted and blocked paths in the browser, and record remaining provider-receipt limits.
+- [x] Install the supplied pixel at the root head with regional consent and Global Privacy Control gates.
+- [x] Track every phone-link click as Contact and every WhatsApp action as ClickButton, including the validated quote form.
+- [x] Add the privacy notice and verify permitted network sends and blocked paths in the browser.
+- [ ] Confirm event receipt inside TikTok Ads Manager; browser network evidence cannot verify provider receipt or attribution.
