@@ -12,3 +12,9 @@ The first hosted deployment requires the repository owner to select GitHub Actio
 - [x] Track every phone-link click as Contact and every WhatsApp action as ClickButton, including the validated quote form.
 - [x] Add the privacy notice and verify permitted network sends and blocked paths in the browser.
 - [ ] Confirm event receipt inside TikTok Ads Manager; browser network evidence cannot verify provider receipt or attribution.
+
+# Google Tag installation
+
+- [x] Add the supplied GTM-P5CM2562 bootstrap to the shared head without changing TikTok Pixel.
+- [x] Load the Google tag only where analytics or advertising measurement is permitted.
+- [ ] Verify Google and TikTok together in the browser, including regional and Global Privacy Control blocking.
