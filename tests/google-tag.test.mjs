@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { GOOGLE_TAG_ID, GOOGLE_TAG_URL, hasGoogleTagPermission } from "../src/lib/google-tag";
+import { GOOGLE_TAG_ID, GOOGLE_TAG_URL, googleTagEventForHref, hasGoogleTagPermission } from "../src/lib/google-tag";
 
 describe("Google Tag installation rules", () => {
   test("uses the supplied container in the head script URL", () => {
@@ -15,5 +15,21 @@ describe("Google Tag installation rules", () => {
     expect(hasGoogleTagPermission(true, false)).toBe(true);
     expect(hasGoogleTagPermission(false, true)).toBe(true);
     expect(hasGoogleTagPermission(true, true)).toBe(true);
+  });
+
+  test("maps telephone links to Contact", () => {
+    expect(googleTagEventForHref("tel:+966532336991")).toBe("Contact");
+  });
+
+  test("maps WhatsApp links to ClickButton", () => {
+    expect(googleTagEventForHref("https://wa.me/966532336991?text=test")).toBe("ClickButton");
+    expect(googleTagEventForHref("https://api.whatsapp.com/send?phone=966532336991")).toBe("ClickButton");
+    expect(googleTagEventForHref("https://web.whatsapp.com/")).toBe("ClickButton");
+    expect(googleTagEventForHref("whatsapp://send?phone=966532336991")).toBe("ClickButton");
+  });
+
+  test("does not map unrelated links to contact events", () => {
+    expect(googleTagEventForHref("#contact")).toBeNull();
+    expect(googleTagEventForHref("https://example.com/")).toBeNull();
   });
 });

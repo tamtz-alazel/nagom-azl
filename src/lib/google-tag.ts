@@ -6,8 +6,38 @@ export const GOOGLE_TAG_URL = `https://www.googletagmanager.com/gtm.js?id=${GOOG
 const SCRIPT_ID = "google-tag-manager";
 let pending: Promise<boolean> | undefined;
 
+export type GoogleTagEvent = "Contact" | "ClickButton";
+
+declare global {
+  interface Window {
+    dataLayer?: { event: GoogleTagEvent }[];
+  }
+}
+
 export function hasGoogleTagPermission(analytics: boolean, advertising: boolean): boolean {
   return analytics || advertising;
+}
+
+export function googleTagEventForHref(href: string): GoogleTagEvent | null {
+  const normalized = href.trim().toLowerCase();
+  if (normalized.startsWith("tel:")) return "Contact";
+  if (
+    normalized.startsWith("https://wa.me/") ||
+    normalized.startsWith("https://api.whatsapp.com/") ||
+    normalized.startsWith("https://web.whatsapp.com/") ||
+    normalized.startsWith("whatsapp://")
+  ) {
+    return "ClickButton";
+  }
+  return null;
+}
+
+export function trackGoogleTagEvent(event: GoogleTagEvent) {
+  void canTrack("advertising").then((permitted) => {
+    if (!permitted) return;
+    window.dataLayer ??= [];
+    window.dataLayer.push({ event });
+  });
 }
 
 async function ensureGoogleTag(): Promise<boolean> {
@@ -42,9 +72,23 @@ async function ensureGoogleTag(): Promise<boolean> {
 export function startGoogleTag() {
   void ensureGoogleTag();
 
-  return onConsentChange(() => {
+  const onDocumentClick = (event: MouseEvent) => {
+    if (event.defaultPrevented || event.button !== 0 || !(event.target instanceof Element)) return;
+    const anchor = event.target.closest("a[href]");
+    if (!(anchor instanceof HTMLAnchorElement)) return;
+    const eventName = googleTagEventForHref(anchor.getAttribute("href") ?? "");
+    if (eventName) trackGoogleTagEvent(eventName);
+  };
+
+  document.addEventListener("click", onDocumentClick, true);
+  const unsubscribe = onConsentChange(() => {
     const analytics = readChoice("analytics") === "granted";
     const advertising = readChoice("advertising") === "granted";
     if (hasGoogleTagPermission(analytics, advertising)) void ensureGoogleTag();
   });
+
+  return () => {
+    document.removeEventListener("click", onDocumentClick, true);
+    unsubscribe();
+  };
 }

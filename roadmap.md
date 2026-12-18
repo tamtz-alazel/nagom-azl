@@ -18,5 +18,7 @@ The first hosted deployment requires the repository owner to select GitHub Actio
 - [x] Add the supplied GTM-P5CM2562 bootstrap to the shared head without changing TikTok Pixel.
 - [x] Load the Google tag only where analytics or advertising measurement is permitted.
 - [x] Verify Google and TikTok together in the browser, including regional and Global Privacy Control blocking.
+- [x] Push Contact and ClickButton to dataLayer for phone and WhatsApp actions, including the validated quote form.
+- [x] Verify permitted event pushes and advertising-consent blocking without changing TikTok.
 
 Google container contents and receipt in Google's tools have not been verified. The updated site still requires publishing.

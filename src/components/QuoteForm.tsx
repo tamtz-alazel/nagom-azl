@@ -3,6 +3,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BRAND, SERVICES, telHref, whatsappHref, type ServiceId } from "@/lib/site";
 import { trackTikTokEvent } from "@/lib/tiktok-pixel";
+import { trackGoogleTagEvent } from "@/lib/google-tag";
 
 type FormState = { name: string; phone: string; service: ServiceId | ""; district: string; problem: string };
 const EMPTY: FormState = { name: "", phone: "", service: "", district: "", problem: "" };
@@ -25,6 +26,7 @@ export function QuoteForm() {
     const message = [`طلب خدمة جديد — ${BRAND.name}`, `الاسم: ${form.name}`, `الجوال: ${form.phone}`, `الخدمة: ${service}`, `الحي: ${form.district}`, form.problem ? `وصف المشكلة: ${form.problem}` : null].filter(Boolean).join("\n");
     window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
     trackTikTokEvent("ClickButton");
+    trackGoogleTagEvent("ClickButton");
   };
 
   return (
