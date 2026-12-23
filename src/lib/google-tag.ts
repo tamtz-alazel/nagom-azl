@@ -10,7 +10,7 @@ export type GoogleTagEvent = "Contact" | "ClickButton";
 
 declare global {
   interface Window {
-    dataLayer?: { event: GoogleTagEvent }[];
+    dataLayer?: ({ event: GoogleTagEvent } | IArguments)[];
   }
 }
 

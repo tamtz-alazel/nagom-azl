@@ -22,6 +22,7 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 - يفعّل البناء `GITHUB_PAGES=true` لتوليد صفحة HTML ثابتة في `dist/client` مع مسار `/nagom-azl/`. العنوان الناتج: `https://<اسم-حسابك>.github.io/nagom-azl/`.
 - يستخدم الموقع TanStack Router وليس React Router؛ مساره الأساسي يتبع إعداد Vite، وروابط الأقسام تبقى روابط `#` داخل الصفحة الواحدة، فلا يحتاج `HashRouter`.
 - يبقى نشر Lovable ومعاينته على المسار `/` دون تغيير. GitHub Pages يستضيف الصفحة الثابتة فقط، ولا يشغّل وظائف الخادم.
+- لتفعيل Google Analytics 4 على GitHub Pages، أضف رقم القياس إلى **Settings → Secrets and variables → Actions** باسم `GOOGLE_ANALYTICS_MEASUREMENT_ID`؛ إعداد Lovable المحفوظ لا ينتقل تلقائيًا إلى GitHub. يضمّن البناء رقم وجهة القياس العام فقط في الصفحة الثابتة.
 
 ## Development
 

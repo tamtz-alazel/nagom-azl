@@ -11,3 +11,4 @@
 
 - Keep the site as one Arabic RTL landing route with hash-section navigation, because the requested experience is explicitly a single scrolling page.
 - Use GITHUB_PAGES=true for static prerendered deployment at /nagom-azl/ and derive router/asset paths from Vite's base; normal Lovable deployments retain the root path and server runtime.
+- Resolve the public GA4 measurement destination through a server function in the root loader so runtime secrets and static prerendering use the same path; expose no other environment values.

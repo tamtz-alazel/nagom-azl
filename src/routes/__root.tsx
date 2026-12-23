@@ -15,6 +15,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BRAND } from "../lib/site";
 import { startGoogleTag } from "../lib/google-tag";
 import { startTikTokTracking } from "../lib/tiktok-pixel";
+import { startGoogleAnalytics } from "../lib/google-analytics";
+import { getGoogleAnalyticsDestination } from "../lib/google-analytics.functions";
 
 function NotFoundComponent() {
   return (
@@ -79,6 +81,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: async () => ({ googleAnalyticsDestination: await getGoogleAnalyticsDestination() }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -194,6 +197,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { googleAnalyticsDestination } = Route.useLoaderData();
+  useEffect(() => startGoogleAnalytics(googleAnalyticsDestination), [googleAnalyticsDestination]);
   useEffect(() => startGoogleTag(), []);
   useEffect(() => startTikTokTracking(), []);
 

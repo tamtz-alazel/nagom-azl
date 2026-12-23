@@ -22,3 +22,12 @@ The first hosted deployment requires the repository owner to select GitHub Actio
 - [x] Verify permitted event pushes and advertising-consent blocking without changing TikTok.
 
 Google container contents and receipt in Google's tools have not been verified. The updated site still requires publishing.
+
+# Direct Google Analytics 4
+
+- [x] Use the saved measurement destination for direct gtag.js on the shared root, preserving TikTok and GTM.
+- [x] Wire click_call and click_whatsapp, including the valid WhatsApp form, to analytics consent.
+- [x] Verify browser actions, consent blocking, withdrawal and existing tracking regression tests.
+- [ ] Confirm receipt in GA4; requires access to the user's Google Analytics reports.
+
+GitHub Pages requires the same named Actions secret in the repository; Lovable's saved secret is not automatically shared.

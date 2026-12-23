@@ -36,6 +36,7 @@ jobs:
         run: bun run build
         env:
           GITHUB_PAGES: "true"
+          GOOGLE_ANALYTICS_MEASUREMENT_ID: ${{ secrets.GOOGLE_ANALYTICS_MEASUREMENT_ID }}
       - name: Verify static output
         run: |
           test -s dist/client/index.html

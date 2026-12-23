@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { BRAND, SERVICES, telHref, whatsappHref, type ServiceId } from "@/lib/site";
 import { trackTikTokEvent } from "@/lib/tiktok-pixel";
 import { trackGoogleTagEvent } from "@/lib/google-tag";
+import { trackGoogleAnalyticsEvent } from "@/lib/google-analytics";
 
 type FormState = { name: string; phone: string; service: ServiceId | ""; district: string; problem: string };
 const EMPTY: FormState = { name: "", phone: "", service: "", district: "", problem: "" };
@@ -27,6 +28,7 @@ export function QuoteForm() {
     window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
     trackTikTokEvent("ClickButton");
     trackGoogleTagEvent("ClickButton");
+    void trackGoogleAnalyticsEvent("click_whatsapp");
   };
 
   return (
